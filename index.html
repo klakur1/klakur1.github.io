@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>UFO</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='style.css'>
+    <script src='main.js'></script>
+
+</head>
+<body>
+    <img src="ufo.svg" id="ufo" alt="UFO">
+    <p id="count">0</p>
+
+</body>
+</html>
+
+<script>
+    let ufo = document.getElementById("ufo");
+    let posX = 50;
+    let posY = 50;
+    let count = 0;
+    let countElement = document.getElementById("count");
+    ufo.style.left = posX + "%";
+    ufo.style.top = posY + "%";
+
+    function incrementCounter(){
+        count++;
+        countElement.innerHTML = count;
+    }
+
+    function checkBorder(){
+        if ((posX < 4) || (posX > 96) || (posY < 4) || (posY > 96)) {
+            ufo.src = "explosion.svg";
+            window.removeEventListener("keydown", move);
+            ufo.classList.remove("spin");
+        }
+    }
+
+    function move(event){
+        incrementCounter()
+        if (event.key == "ArrowRight"){
+            posX++;
+            ufo.style.left = posX + "%";
+            checkBorder();
+        }
+        if (event.key == "ArrowLeft"){
+            posX--;
+            ufo.style.left = posX + "%";
+            checkBorder();
+        }
+        if (event.key == "ArrowDown"){
+            posY++;
+            ufo.style.top = posY + "%";
+            checkBorder();
+        }
+        if (event.key == "ArrowUp"){
+            posY--;
+            ufo.style.top = posY + "%";
+            checkBorder();
+        }  
+        
+        posX;
+        ufo.style.left = posX + "%";
+
+    }
+
+    function startSpinning(){
+        ufo.classList.add("spin");
+    }
+
+    window.addEventListener("keydown", move);
+    ufo.addEventListener("click", startSpinning);
+    
+</script>
